@@ -28,16 +28,39 @@
   <script src="https://cdn.grapecity.com.cn/SpreadJS/package-contents/18.2.3/spread-sheets-designer/dist/gc.spread.sheets.designer.all.min.js"></script>
 
   <script>
+    GC.Spread.Sheets.LicenseKey = 'GrapeCity-Internal-Use-Only,E835481965572883#B17eYICbuFkI1pjIEJCLi4TPn96M7dVY7dWVkVTUMpGMoJzbWVEd8pFMT3UT7ZUSws6KElWamVXdDhDdplnZ8J5aTRmb626bvF5QNN6TH3UbkR5ao9EU8JnYvMVUShWVpdUR8dDO0JTZiNFWYplSDRlY9Nlc9lVYjNWWxRFUv4Ua6pGelNnNiR5NKVVZ8ITTRB5bZ9kVR9kdIhUaaJ7dJdnRshXcxoVbhxkeaJ4ZHFjY7dUaxUFeVZ6duVWWyRnYlVUbXp4Vy9EO9AlRKlXYGtGT9YnMtNXNKNTcud7LWJzNyIEZzwUckR6NzwUSxNmSycVWyRjULxETzMDTrh5U7k5Kn3md5FzYRdkV954V42UW9dDT5UndoZDSWRFTYJnbXVXSvs4QLhWMRp6TxgUYkV4R79EcIF4bzhDVLBzLGNjN6IHW8llTslkMLREay86SDJVexdWRHlWe896ZVhzZ5cmZjhEZVN6YiojITJCLiIzMGZTM8EkI0ICSiwyMwIDM6cDMzITM0IicfJye#4Xfd5nIIlkSCJiOiMkIsICOx8idgMlSgQWYlJHcTJiOi8kI1tlOiQmcQJCLiYzMxQTNwAiMwITM4IDMyIiOiQncDJCLiI7au26YukHdpNWZwFmcn9iKs46bj9yc5l6YzVWbuoCLytmLvNmLzVXajNXZt9iKsAnau26YukHdpNWZwFmcn9iKs46bj9Se4l6YlBXYydmLqwSbvNmL6VGZ9RXajVGchJ7ZuoCLw3GduMXdpN6cl5mLqwCcq9yc5l6YzVWbuoCLwpmLvNmLzVXajNXZt9iKs2WauMXdpN6cl5mLqwibj9SbvNmL9RXajVGchJ7ZuoCLzVnLzVXajNXZt9iKiojIz5GRiwiIzx6bvRlclB7bsVmdlRkI0ISYONkIsUWdyRnOiwmdFJCLiMDO8IzN5UjN9EDO4UzM8IiOiQWSiwSfdJCdyFGaDFGdhRkIsICdlVGaTRHduF6RiwiI4VWZoNFdy3GclJlIsISZsJWYUR7b6lGUislOicGbmJCLlNHbhZmOiIKc6J'
+    GC.Spread.Sheets.Designer.LicenseKey = 'GrapeCity-Internal-Use-Only,E395773961976736#B1JpMIyNHZisnOiwmbBJye0ICRiwiI34zdrJHd0t6SRN6NNBVM9UmZaB7dOV6TvJjUvcXdapXQD3WW0FGUoRUNwwkVWxkaD36RXlFbVxWb8kVekZjM0tWY0d5U4ZUZZh5c48GRMlWbNh7b8QHZrp7T7MmS9plMLVlSqBTePBzcLJzdxQXQl3SN9FmYBhHUO9UbT3SM9QVTQxGOlpmbU3GTYdGThFUaEpHNPFVSkJXdDVjaMVTQ7JkS4k4NaZ6LwljS7QUe5wUeH5WWpF7Yv5UN0NlQ7cDZJFXe4FkMTBnNClXQ89UZwlka8VVNntWOy5mTppnSEZGe4VWb4UVYLVHaQF4Q5g5dkRkYvl4U5hUZJB5S8cTNmlVWlBlSOJFRhdmTUdHVEtUUzpFNThUQEVlQHFGZ5MGOtlDb8sUd0R5axY5T8Y5YL3CeotGZ8t4b9lXVFZnU9dTbycjQTNVdxBDWSxWWVJmczI7RHd6bklkI0IyUiwiI5QEOwUDN6EjI0ICSiwSM6EDOxITOwkTM0IicfJye#4Xfd5nI9k5MzIiOiMkIsICOx8idg86bkRWQtIXZudWazVGRtMlSkFWZyB7UiojIOJyebpjIkJHUiwiIzAzN4UDMgIDMyEDNyAjMiojI4J7QiwiIw3GduMXdpN6cl5mLqwicr9ybj9Se4l6YlBXYydmLqwCcq9ybj9Se4l6YlBXYydmLqwCcq9ybj9yc5l6YzVWbuoCLuNmLt36YukHdpNWZwFmcn9iKs46bj9idlRWe4l6YlBXYydmLqwyc59yc5l6YzVWbuoCLt36YuMXdpN6cl5mLqwybp9yc5l6YzVWbuoCLwpmLzVXajNXZt9iKs46bj9Se4l6YlBXYydmLqwicr9ybj9yc5l6YzVWbuoiI0IyctRkIsIycs36bUJXZw3GblZXZEJiOiEmTDJCLlVnc4pjIsZXRiwiI6MzN6cTOxYTOzczN5kzMiojIklkIs4XXiQnchh6QhRXYEJCLiQXZlh6U4RnbhdkIsICdlVGaTRncvBXZSJCLiUGbiFGV43mdpBlIbpjInxmZiwSZwxZY'
     GC.Spread.Common.CultureManager.culture('zh-cn')
     window.GC = GC
   </script>
-
+  <script>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || []; w[l].push({
+          'gtm.start':
+            new Date().getTime(), event: 'gtm.js'
+        }); var f = d.getElementsByTagName(s)[0],
+          j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : ''; j.async = true; j.src =
+            'https://www.googletagmanager.com/gtm.js?id=' + i + dl; f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', 'GTM-WFNBSLH');
+  </script>
 </head>
 
 <body>
   <div id="app"></div>
   <script type="module" src="/src/main.js"></script>
+  <script>
 
+    (function (i, s, o, g, r, a, m) {
+      i['GoogleAnalyticsObject'] = r; i[r] = i[r] || function () {
+        (i[r].q = i[r].q || []).push(arguments)
+      }, i[r].l = 1 * new Date(); a = s.createElement(o),
+        m = s.getElementsByTagName(o)[0]; a.async = 1; a.src = g; m.parentNode.insertBefore(a, m)
+    })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+    ga('create', 'UA-98623245-5', { 'allowAnchor': true });
+    ga('send', 'pageview', { 'page': location.pathname + location.search + location.hash });
+
+  </script>
 </body>
 
 </html>

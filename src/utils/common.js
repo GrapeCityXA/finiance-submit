@@ -286,7 +286,7 @@ const setMulitpleColumn = (row, col, sheet) => {
             }
         }
     ];
-    style.formatter = '=PROPERTY(@, "type")';
+    style.formatter = '="点击按钮👉"';
     sheet.setStyle(row, col, style)
 }
 
@@ -309,6 +309,12 @@ const setObjCellFormat = (row, col, sheet) => {
 const adjustColumn = (sheet, arrIndex, objIndex) => {
     sheet.suspendPaint()
     let { rowCount, colCount, row, col } = sheet.getUsedRange(GC.Spread.Sheets.UsedRangeType.data)
+    if (rowCount == -1) {
+        rowCount = sheet.getRowCount()
+    }
+    if (colCount == -1) {
+        colCount = sheet.getColCount()
+    }
     for (let j = row; j < row + rowCount; j++) {
         for (let i = 0; i < arrIndex.length; i++) {
             setMulitpleColumn(j, arrIndex[i], sheet)
@@ -345,7 +351,6 @@ const executeSummary = async (spread, router) => {
             let arrItemIndex = hasArrObject(result[0])
             let objItemIndex = hasObjItem(result[0])
             adjustColumn(sheet, arrItemIndex, objItemIndex)
-
         }
     }
 }
@@ -420,7 +425,7 @@ async function loadReport(designer, reportName) {
             designer.getWorkbook().open(blob, function () {
                 ElMessage.success("加载报表成功！")
                 resolve();
-            }, function(){
+            }, function () {
                 resolve();
             })
         }
