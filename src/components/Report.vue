@@ -53,8 +53,5 @@ export default defineComponent({
 </script>
  
 <style>
-.operate-buttons {
-  border-bottom: 1px solid #ddd;
-  height: 40px;
-}
+/* 报表页复用全局 #designer-container 高度 */
 </style>

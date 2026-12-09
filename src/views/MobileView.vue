@@ -1,53 +1,44 @@
 <template>
-    <el-row class="h-40" align="middle" justify="space-between">
-        <el-col :span="16">
-            <el-button size="small" :disabled="!canUndo" type="primary" @click="undo()">撤销</el-button>
-            <el-button size="small" :disabled="!canRedo" type="primary" @click="redo()">回退</el-button>
-            <el-button size="small" type="primary" @click="prev()">上一个</el-button>
-            <el-button size="small" type="primary" @click="next()">下一个</el-button>
-        </el-col>
-        <el-col :span="8">
-            <el-row align="midddle" justify="end">
-                <el-col :span="10">
-                    <el-popover ref="popoverRef" placement="bottom" :width="300" hide-after="50" trigger="click">
-                        <template #reference>
-                            <el-button size="small" type="success" style="margin-right: 16px">配置</el-button>
-                        </template>
-                        <div class="mb-2 flex items-center text-sm">
-                            <div>
-                                <span class="switch-label">输入时页面上移</span>
-                                <el-switch @change="inputMoveUpChange" v-model="inputMoveUp" inline-prompt active-text="是" inactive-text="否" />
-                            </div>
-                            <div>
-                                <span class="switch-label">禁用区域选择</span>
-                                <el-switch @change="preventRangeSelectChange" v-model="preventRangeSelect" inline-prompt active-text="是" inactive-text="否" />
-                            </div>
-                            <div>
-                                <span class="switch-label">禁止选择保护单元格</span>
-                                <el-switch @change="preventSelectLockedCellChange" v-model="preventSelectLockedCell" inline-prompt active-text="是" inactive-text="否" />
-                            </div>
-                            <div>
-                                <span class="switch-label">开启像素滚动</span>
-                                <el-switch @change="scrollByPixelChange" v-model="scrollByPixel" inline-prompt active-text="是" inactive-text="否" />
-                            </div>
-                            <div>
-                                <span class="switch-label">移动端滚动条</span>
-                                <el-switch @change="scrollBarMobileStatusChange" v-model="scrollBarMobileStatus" inline-prompt active-text="是" inactive-text="否" />
-                            </div>
-                            <div>
-                                <span class="switch-label">移动后直接开启编辑</span>
-                                <el-switch @change="prevNextStartEditingChange" v-model="prevNextStartEditing" inline-prompt active-text="是" inactive-text="否" />
-                            </div>
-                        </div>
-                    </el-popover>
-                </el-col>
-                <el-col :span="10">
-                    <el-button size="small" type="success" @click="handleSubmitData">保存</el-button>
-                </el-col>
-            </el-row>
-        </el-col>
-    </el-row>
-    <el-divider />
+    <div class="toolbar mobile-toolbar">
+        <div class="mobile-toolbar__scroll">
+            <el-button size="small" plain :disabled="!canUndo" @click="undo()">撤销</el-button>
+            <el-button size="small" plain :disabled="!canRedo" @click="redo()">回退</el-button>
+            <el-button size="small" plain @click="prev()">上一个</el-button>
+            <el-button size="small" plain @click="next()">下一个</el-button>
+            <el-popover ref="popoverRef" placement="bottom" :width="300" hide-after="50" trigger="click">
+                <template #reference>
+                    <el-button size="small" plain>配置</el-button>
+                </template>
+                <div class="switch-list">
+                    <div class="switch-row">
+                        <span class="switch-label">输入时页面上移</span>
+                        <el-switch @change="inputMoveUpChange" v-model="inputMoveUp" inline-prompt active-text="是" inactive-text="否" />
+                    </div>
+                    <div class="switch-row">
+                        <span class="switch-label">禁用区域选择</span>
+                        <el-switch @change="preventRangeSelectChange" v-model="preventRangeSelect" inline-prompt active-text="是" inactive-text="否" />
+                    </div>
+                    <div class="switch-row">
+                        <span class="switch-label">禁止选择保护单元格</span>
+                        <el-switch @change="preventSelectLockedCellChange" v-model="preventSelectLockedCell" inline-prompt active-text="是" inactive-text="否" />
+                    </div>
+                    <div class="switch-row">
+                        <span class="switch-label">开启像素滚动</span>
+                        <el-switch @change="scrollByPixelChange" v-model="scrollByPixel" inline-prompt active-text="是" inactive-text="否" />
+                    </div>
+                    <div class="switch-row">
+                        <span class="switch-label">移动端滚动条</span>
+                        <el-switch @change="scrollBarMobileStatusChange" v-model="scrollBarMobileStatus" inline-prompt active-text="是" inactive-text="否" />
+                    </div>
+                    <div class="switch-row">
+                        <span class="switch-label">移动后直接开启编辑</span>
+                        <el-switch @change="prevNextStartEditingChange" v-model="prevNextStartEditing" inline-prompt active-text="是" inactive-text="否" />
+                    </div>
+                </div>
+            </el-popover>
+        </div>
+        <el-button size="small" type="primary" @click="handleSubmitData">保存</el-button>
+    </div>
     <common-dialog :title="title" :detail="detail" :hasShow='hasShow' :confirmEvent="closeWindow" :cancelEvent="closeDialog"></common-dialog>
     <div id="sheet-container"></div>
 </template>
@@ -400,42 +391,54 @@ export default defineComponent({
 </script>
   
 <style>
-body {
-    overflow: hidden;
+.mobile-toolbar {
+    height: 40px;
+    padding: 0 10px;
+    gap: 6px;
 }
 
-.operate-buttons {
-    height: 40px;
+.mobile-toolbar > .el-button {
+    flex-shrink: 0;
+}
+
+.mobile-toolbar .el-button {
+    padding: 5px 8px;
+}
+
+.mobile-toolbar__scroll {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.mobile-toolbar__scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.switch-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.switch-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.switch-row .switch-label {
+    font-size: 13px;
+    color: var(--muted);
 }
 
 .el-switch {
     margin-top: 0;
-}
-
-.el-main::-webkit-scrollbar {
-    display: none;
-}
-
-.el-divider--horizontal {
-    margin: 0;
-}
-
-.switch-label {
-    width: 140px;
-    display: inline-block;
-}
-
-.flex-right {
-    display: flex;
-    justify-content: flex-end;
-}
-
-.flex-center {
-    display: flex;
-    justify-content: center;
-}
-
-.h-40 {
-    height: 40px;
 }
 </style>

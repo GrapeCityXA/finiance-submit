@@ -1,9 +1,7 @@
 <template>
-  <el-row class="operate-buttons" align="middle">
-    <el-col :span="6" :offset="18">
-      <el-button type="success" class="save-button" @click="callPreview">返回模板预览</el-button>
-    </el-col>
-  </el-row>
+  <div class="toolbar toolbar--end">
+    <el-button plain @click="callPreview">返回模板预览</el-button>
+  </div>
   <div id="sheet-container"></div>
 </template>
  
@@ -40,7 +38,7 @@ export default defineComponent({
     initWorkbook() {
       this.spread = new GC.Spread.Sheets.Workbook("sheet-container")
       this.host = this.spread.getHost()
-      this.host.style.height = "calc(100vh - 190px)"
+      this.host.style.height = "calc(100vh - 188px)"
       this.$nextTick(()=>{
         this.spread.refresh()
       })
@@ -62,8 +60,5 @@ export default defineComponent({
 </script>
  
 <style>
-.operate-buttons {
-  border-bottom: 1px solid #ddd;
-  height: 40px;
-}
+/* 汇总页面样式由全局 .toolbar 统一提供 */
 </style>

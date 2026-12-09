@@ -68,42 +68,25 @@
   </script>
   
   <style>
-  .el-header {
-    padding: 0 10px;
-    background-color: #95106b;
+  .el-header.el-header-demo {
+    height: 40px;
+    padding: 0;
+    background-color: var(--brand);
+    box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.14);
   }
-  
+
   .el-aside {
     width: auto;
+    background-color: var(--brand);
   }
-  
-  .el-dropdown {
-    color: #fff;
-    line-height: 60px
-  }
-  
-  .example-showcase .el-dropdown-link {
-    cursor: pointer;
-    color: #fff;
-    display: flex;
-    align-items: center;
-  }
-  
-  .el-select .el-input {
-    margin-top: 16px;
-  }
-  
-  .el-switch{
-    margin-top: 16px;
-    margin-left: 20px;
-  }
-  
-  .el-menu-demo,
-  .el-header-demo{
+
+  .el-menu-demo {
     height: 40px;
   }
+
   .main {
     overflow-x: hidden;
+    background-color: var(--canvas);
   }
   </style>
   

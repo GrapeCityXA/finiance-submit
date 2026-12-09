@@ -1,6 +1,6 @@
 <template>
-    <el-dialog v-model='hasShow' :title="title" width="300px" center>
-        <span>{{detail}}</span>
+    <el-dialog v-model='hasShow' :title="title" width="340px" align-center class="common-dialog">
+        <div class="common-dialog__body">{{ detail }}</div>
         <template #footer>
             <span class="dialog-footer">
                 <el-button v-if="showCancel" @click="cancelEvent">取消</el-button>
@@ -39,4 +39,16 @@ export default defineComponent({
 })
 </script>
 
-<style></style>
+<style>
+.common-dialog__body {
+    padding: 4px 0 8px;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-color);
+}
+
+.common-dialog .el-dialog__footer {
+    text-align: center;
+}
+</style>

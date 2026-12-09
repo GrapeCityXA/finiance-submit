@@ -1,17 +1,25 @@
 <template>
   <div id="designer-container"></div>
-  <el-dialog v-model="distributeVisible" size="small" @opened="initUser()">
+  <el-dialog v-model="distributeVisible" width="560px" class="distribute-dialog" @opened="initUser()">
     <template #header>
-      <h4>请选择人员</h4>
+      <div class="dialog-heading">
+        <h4>选择下发人员</h4>
+        <p>选择需要填报本模板的人员，并查看其填报状态</p>
+      </div>
     </template>
-    <el-table :data="users" :width="700">
-      <el-table-column prop="userName" label="姓名" width="180" />
-      <el-table-column label="状态" width="300">
-        <template #default="scope"> {{ scope.row.status ? "已填报" : "未填报" }} </template>
-      </el-table-column>
-      <el-table-column label="操作" width="180">
+    <el-table :data="users" class="user-table">
+      <el-table-column prop="userName" label="姓名" width="150" />
+      <el-table-column label="状态" width="140">
         <template #default="scope">
-          <el-button type="primary" @click="openFillPage(scope.row)"> {{ scope.row.status ? "查看" : "下发" }}</el-button>
+          <el-tag :type="scope.row.status ? 'success' : 'info'" effect="light" round size="small">
+            {{ scope.row.status ? "已填报" : "未填报" }}
+          </el-tag>
+        </template>
+      </el-table-column>
+      <el-table-column label="操作">
+        <template #default="scope">
+          <el-button v-if="scope.row.status" plain size="small" @click="openFillPage(scope.row)">查看</el-button>
+          <el-button v-else type="primary" size="small" @click="openFillPage(scope.row)">下发</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -103,10 +111,26 @@ export default defineComponent({
 }) 
 </script>
 <style>
-#designer-container {
-  height: calc(100vh - 140px);
+.dialog-heading h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
 }
 
+.dialog-heading p {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.distribute-dialog .el-dialog__body {
+  padding-top: 6px;
+}
+
+.user-table {
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
 
 .distribute-icon {
   background-image: url("../assets/distribute.png");

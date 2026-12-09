@@ -374,7 +374,7 @@ const getSummaryData = async (template) => {
 
 async function setVersion() {
     let version = await localforage.getItem("version")
-    let newVersion = "18.2.3"
+    let newVersion = "19.2.3"
     if (version != newVersion) {
         await localforage.clear()
         localforage.setItem("version", newVersion)

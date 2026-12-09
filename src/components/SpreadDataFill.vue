@@ -1,25 +1,17 @@
 <template>
-  <el-row class="h-40" align="middle" justify="end">
-    <el-popover placement="bottom" :width="200" hide-after="50" trigger="hover">
+  <div class="toolbar toolbar--end">
+    <el-popover placement="bottom" :width="230" hide-after="50" trigger="hover">
       <template #reference>
-        <el-button type="success" class="save-button" style="margin-right: 16px">在移动端填报</el-button>
+        <el-button plain>在移动端填报</el-button>
       </template>
-      <div class="mb-2 flex items-center text-sm">
-        <div class="flex-center">请扫码查看</div>
+      <div class="qr-panel">
+        <div class="qr-title">请扫码查看</div>
         <canvas id="qrcode"></canvas>
-        <div class="flex-center">
-          <span>或：</span>
-          <a target="_blank" :href="mobileHref">直接打开页面</a>
-        </div>
+        <div class="qr-link">或：<a target="_blank" :href="mobileHref">直接打开页面</a></div>
       </div>
     </el-popover>
-    <el-col :span="2">
-      <div class="flex-right" style="margin-right: 50px">
-        <el-button type="success" class="save-button" @click="handleSubmitData">保存</el-button>
-      </div>
-    </el-col>
-  </el-row>
-  <el-divider />
+    <el-button type="primary" @click="handleSubmitData">保存</el-button>
+  </div>
   <common-dialog :title="title" :detail="detail" :hasShow='hasShow' :showCancel="false" :confirmEvent="closeDialog"></common-dialog>
   <div id="sheet-container"></div>
 </template>
@@ -109,7 +101,7 @@ export default defineComponent({
     async initWorkbook() {
       this.spread = new GC.Spread.Sheets.Workbook("sheet-container")
       this.host = this.spread.getHost()
-      this.host.style.height = "calc(100vh - 200px)"
+      this.host.style.height = "calc(100vh - 188px)"
       let templateName = this.router.currentRoute.value.query.template
       await loadTemplate(this.spread, templateName)
       initialTemplateData(this.spread, this.router)
@@ -134,50 +126,34 @@ export default defineComponent({
 </script>
 
 <style>
-.operate-buttons {
-  height: 40px;
-}
-
-.el-switch {
-  margin-top: 0;
-}
-
-.save-button {
-  background-color: #f28e41;
-  border-color: #ffb852;
-  padding: 10px 18px;
-  font-size: 14px;
-}
-
-.save-button:hover {
-  background-color: #ffb852;
-  border-color: #ffb852
-}
-
-.el-main::-webkit-scrollbar {
-  display: none;
-}
-
-.el-divider--horizontal {
-  margin: 0;
-}
-
-.switch-label {
-  width: 140px;
-  display: inline-block;
-}
-
-.flex-right {
+.qr-panel {
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
 }
 
-.flex-center {
-  display: flex;
-  justify-content: center;
+.qr-title {
+  font-size: 13px;
+  color: var(--muted);
 }
 
-.h-40 {
-  height: 40px;
+.qr-panel canvas {
+  display: block;
+}
+
+.qr-link {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.qr-link a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.qr-link a:hover {
+  text-decoration: underline;
 }
 </style>
