@@ -1,6 +1,6 @@
 <template>
   <div class="toolbar toolbar--end">
-    <el-popover placement="bottom" :width="230" hide-after="50" trigger="hover">
+    <el-popover placement="bottom" :width="230" :hide-after="50" trigger="hover">
       <template #reference>
         <el-button plain>在移动端填报</el-button>
       </template>

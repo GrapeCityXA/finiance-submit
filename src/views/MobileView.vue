@@ -5,7 +5,7 @@
             <el-button size="small" plain :disabled="!canRedo" @click="redo()">回退</el-button>
             <el-button size="small" plain @click="prev()">上一个</el-button>
             <el-button size="small" plain @click="next()">下一个</el-button>
-            <el-popover ref="popoverRef" placement="bottom" :width="300" hide-after="50" trigger="click">
+            <el-popover ref="popoverRef" placement="bottom" :width="300" :hide-after="50" trigger="click">
                 <template #reference>
                     <el-button size="small" plain>配置</el-button>
                 </template>
@@ -39,7 +39,6 @@
         </div>
         <el-button size="small" type="primary" @click="handleSubmitData">保存</el-button>
     </div>
-    <common-dialog :title="title" :detail="detail" :hasShow='hasShow' :confirmEvent="closeWindow" :cancelEvent="closeDialog"></common-dialog>
     <div id="sheet-container"></div>
 </template>
   
@@ -49,14 +48,9 @@ import { useRouter } from 'vue-router'
 import { loadTemplate, initialTemplateData, setVersion } from "../utils/common"
 import { saveRecord } from "../utils/dbManager"
 import { ElMessage } from 'element-plus';
-import commonDialog from "../components/commonDialog.vue"
 import { SUCCESS } from "../config/constantValue"
 
 export default defineComponent({
-    components: {
-        commonDialog
-    },
-
     setup() {
         let spread = null
         let router = useRouter()
