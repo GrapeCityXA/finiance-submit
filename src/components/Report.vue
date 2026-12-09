@@ -6,6 +6,7 @@
 import { defineComponent } from 'vue'
 import { useRouter } from 'vue-router'
 import { getSummaryData, getReportConfig, loadReport } from "../utils/common"
+import { applySpreadFont, refreshOnFontsReady } from "../utils/font"
 
 export default defineComponent({
   setup() {
@@ -34,6 +35,8 @@ export default defineComponent({
       await loadReport(this.designer, this.router.currentRoute.value.query.template);
 
       this.spread = this.designer.getWorkbook();
+      applySpreadFont(this.spread)
+      refreshOnFontsReady(this.spread)
       let data = await getSummaryData(this.router.currentRoute.value.query.template)
 
       if(data && data.length){

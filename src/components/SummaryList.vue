@@ -9,6 +9,7 @@
 import { defineComponent } from 'vue'
 import { useRouter } from 'vue-router'
 import { executeSummary } from "../utils/common"
+import { applySpreadFont, refreshOnFontsReady } from "../utils/font"
 
 export default defineComponent({
   setup() {
@@ -38,11 +39,13 @@ export default defineComponent({
     initWorkbook() {
       this.spread = new GC.Spread.Sheets.Workbook("sheet-container")
       this.host = this.spread.getHost()
-      this.host.style.height = "calc(100vh - 188px)"
+      this.host.style.height = "calc(100vh - var(--app-header-h) - var(--app-stepper-h) - var(--app-toolbar-h))"
       this.$nextTick(()=>{
         this.spread.refresh()
       })
       executeSummary(this.spread, this.router)
+      applySpreadFont(this.spread)
+      refreshOnFontsReady(this.spread)
       // 路由监听，切换文件
       watch(
         () => this.router.currentRoute.value.query.template, (newValue) => {

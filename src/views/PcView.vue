@@ -1,18 +1,20 @@
 <template>
     <el-config-provider :size="size" :z-index="zIndex" :locale="locale">
       <common-header></common-header>
-      <div class="common-layout">
-        <el-container>
-          <aside-menu/>
+      <div class="app-body">
+        <div class="common-layout">
           <el-container>
-            <el-header class="el-header-demo">
-              <step-menu @select="handleStepSelect" />
-            </el-header>
-            <el-main class="main">
-              <router-view />
-            </el-main>
+            <aside-menu/>
+            <el-container>
+              <el-header class="el-header-demo">
+                <step-menu @select="handleStepSelect" />
+              </el-header>
+              <el-main class="main">
+                <router-view />
+              </el-main>
+            </el-container>
           </el-container>
-        </el-container>
+        </div>
       </div>
     </el-config-provider>
   </template>

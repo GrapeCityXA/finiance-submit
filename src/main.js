@@ -1,4 +1,5 @@
 import { createApp } from 'vue'
+import './assets/fonts.css'
 import './style.css'
 import 'element-plus/theme-chalk/el-loading.css'
 import 'element-plus/theme-chalk/el-message.css'

@@ -1,0 +1,15 @@
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("https://gcdn-cdn.grapecity.com.cn/fonts/Inter-4.1/web/Inter-Regular.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("https://gcdn-cdn.grapecity.com.cn/fonts/Inter-4.1/web/Inter-SemiBold.woff2") format("woff2");
+}

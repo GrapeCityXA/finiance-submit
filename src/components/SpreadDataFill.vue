@@ -101,7 +101,7 @@ export default defineComponent({
     async initWorkbook() {
       this.spread = new GC.Spread.Sheets.Workbook("sheet-container")
       this.host = this.spread.getHost()
-      this.host.style.height = "calc(100vh - 188px)"
+      this.host.style.height = "calc(100vh - var(--app-header-h) - var(--app-stepper-h) - var(--app-toolbar-h))"
       let templateName = this.router.currentRoute.value.query.template
       await loadTemplate(this.spread, templateName)
       initialTemplateData(this.spread, this.router)

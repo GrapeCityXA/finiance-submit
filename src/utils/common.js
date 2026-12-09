@@ -3,6 +3,7 @@ import { ElMessage } from "element-plus"
 import { getRecord, getTemplateReocords, clearAll } from './dbManager'
 import baseSetting from "../config/baseSetting"
 import localforage from "localforage"
+import { applySpreadFont, refreshOnFontsReady } from "./font"
 const initialPrefix = "initial"
 
 function getImageBase64(src) {
@@ -131,6 +132,9 @@ const loadTemplate = async (spread, fileName, designer) => {
     let templateStr = await BusinessType.getTemplate(fileName)
     let template = JSON.parse(templateStr)
     spread.fromJSON(template)
+    // 统一画布字体，并在 CDN 字体加载完成后重绘
+    applySpreadFont(spread)
+    refreshOnFontsReady(spread)
     if (!designer) {
         return;
     }
